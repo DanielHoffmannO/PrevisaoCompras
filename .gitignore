@@ -363,3 +363,8 @@ MigrationBackup/
 FodyWeavers.xsd
 # Segredos locais — nunca commitar
 .env
+
+# SQLite local
+*.db
+*.db-shm
+*.db-wal

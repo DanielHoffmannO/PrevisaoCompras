@@ -14,5 +14,5 @@ jobs:
     - uses: actions/setup-dotnet@v4
       with:
         dotnet-version: '9.0.x'
-    - run: dotnet restore
-    - run: dotnet build --no-restore --configuration Release
+    - run: dotnet restore src/PrevisaoCompras.sln
+    - run: dotnet build src/PrevisaoCompras.sln --no-restore --configuration Release
