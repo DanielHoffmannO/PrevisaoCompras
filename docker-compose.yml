@@ -10,7 +10,7 @@ services:
     environment:
       - ConnectionStrings__Default=Data Source=/app/data/previsao.db
     healthcheck:
-      test: ["CMD-SHELL", "curl -f http://localhost:5000/api/produtos || exit 1"]
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/5000"]
       interval: 5s
       timeout: 3s
       retries: 5
