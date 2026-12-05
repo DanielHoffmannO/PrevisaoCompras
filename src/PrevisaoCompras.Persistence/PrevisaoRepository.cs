@@ -37,7 +37,11 @@ public class PrevisaoRepository : IPrevisaoRepository
     }
 
     public Task<List<HistoricoCompra>> GetHistoricoRecenteAsync(int meses = 12)
-        => _db.Historicos.Include(h => h.Produto)
-            .Where(h => h.DataCompra >= DateTime.Now.AddMonths(-meses))
+    {
+        // Conta a partir do dia 1, para o mês mais antigo entrar inteiro.
+        var desde = new DateTime(DateTime.Now.Year, DateTime.Now.Month, 1).AddMonths(-meses);
+        return _db.Historicos.Include(h => h.Produto)
+            .Where(h => h.DataCompra >= desde)
             .OrderBy(h => h.DataCompra).ToListAsync();
+    }
 }

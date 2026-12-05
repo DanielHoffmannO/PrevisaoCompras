@@ -49,7 +49,8 @@ public static class DbSeed
         db.Produtos.AddRange(produtos);
         db.SaveChanges();
 
-        // Gerar 12 meses de histórico para cada produto
+        // Gerar histórico dos 12 meses anteriores ao atual, para os dados de exemplo não vencerem
+        var inicioDoMes = new DateTime(DateTime.Now.Year, DateTime.Now.Month, 1);
         var rng = new Random(42);
         var baseQuantidades = new[] { 4, 6, 12, 5, 4, 3, 4, 3, 2, 5 };
         var basePrecos = new[] { 28.90m, 8.50m, 5.90m, 6.50m, 8.00m, 22.00m, 18.90m, 5.50m, 9.90m, 4.50m };
@@ -65,7 +66,7 @@ public static class DbSeed
                     ProdutoId = produtos[i].Id,
                     Quantidade = qtd,
                     PrecoUnitario = basePrecos[i] + (decimal)(rng.NextDouble() * 3 - 1),
-                    DataCompra = new DateTime(2025, mes, rng.Next(1, 28))
+                    DataCompra = inicioDoMes.AddMonths(mes - 13).AddDays(rng.Next(0, 27))
                 });
             }
         }

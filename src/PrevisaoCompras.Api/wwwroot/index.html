@@ -72,7 +72,7 @@
       const meses = [...new Set(data.historico.map(h => {
         const d = new Date(h.dataCompra);
         return `${d.getMonth()+1}/${d.getFullYear()}`;
-      }))].sort();
+      }))];
 
       const datasets = data.produtos.map((p, i) => {
         const porMes = meses.map(m => {
